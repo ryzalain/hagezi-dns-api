@@ -1,0 +1,41 @@
+# Example configuration file for HaGeZi API
+# Copy this to config.toml and modify as needed
+
+[server]
+host = "0.0.0.0"
+port = 3000
+
+[cache]
+ttl_hours = 24
+max_size = 100
+
+[fetcher]
+timeout_seconds = 30
+user_agent = "HaGeZi-API/1.0"
+
+[blocklists]
+# HaGeZi blocklist configurations
+base_url = "https://raw.githubusercontent.com/hagezi/dns-blocklists/main"
+
+# Available blocklist levels and formats
+[blocklists.levels]
+light = "light"
+normal = "normal"
+pro = "pro"
+proplus = "proplus"
+ultimate = "ultimate"
+
+[blocklists.formats]
+domains = "domains"
+hosts = "hosts"
+adblock = "adblock"
+dnsmasq = "dnsmasq"
+wildcard = "wildcard"
+rpz = "rpz"
+
+# Pi-hole specific settings
+[pihole]
+enabled = true
+gravity_db_path = "/etc/pihole/gravity.db"
+custom_list_path = "/etc/pihole/custom.list"
+update_interval_hours = 6

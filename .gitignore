@@ -1,0 +1,35 @@
+# Rust
+/target/
+Cargo.lock
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Logs
+*.log
+
+# Config (keep example)
+config/config.toml
+!config/config.toml.example
+
+# Environment
+.env
+.env.local
+
+# Build artifacts
+*.exe
+*.pdb
+
+# Cache
+.cache/
+
+# Temporary files
+*.tmp
+*.temp

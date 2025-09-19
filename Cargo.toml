@@ -1,0 +1,53 @@
+[package]
+name = "hagezi-api"
+version = "0.1.0"
+edition = "2021"
+description = "HaGeZi DNS Blocklist API for Pi-hole and Docker integration"
+authors = ["OpenHands <openhands@all-hands.dev>"]
+license = "MIT"
+
+[dependencies]
+# Web framework
+axum = "0.7"
+tokio = { version = "1.0", features = ["full"] }
+tower = "0.4"
+tower-http = { version = "0.5", features = ["cors", "fs", "trace"] }
+
+# HTTP client for fetching blocklists
+reqwest = { version = "0.11", features = ["json"] }
+
+# Serialization
+serde = { version = "1.0", features = ["derive"] }
+serde_json = "1.0"
+
+# Date/time handling
+chrono = { version = "0.4", features = ["serde"] }
+
+# Async utilities
+futures = "0.3"
+
+# Logging
+tracing = "0.1"
+tracing-subscriber = { version = "0.3", features = ["env-filter"] }
+
+# Configuration
+config = "0.14"
+
+# Error handling
+anyhow = "1.0"
+thiserror = "1.0"
+
+# Regex for domain validation
+regex = "1.0"
+
+# File system operations
+tempfile = "3.0"
+
+# Compression
+flate2 = "1.0"
+
+# URL parsing
+url = "2.0"
+
+# Hash maps with better performance
+indexmap = "2.0"

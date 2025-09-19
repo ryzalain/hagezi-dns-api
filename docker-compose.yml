@@ -1,0 +1,67 @@
+version: '3.8'
+
+services:
+  hagezi-api:
+    build: .
+    container_name: hagezi-api
+    ports:
+      - "3000:3000"
+    environment:
+      - HAGEZI_SERVER_HOST=0.0.0.0
+      - HAGEZI_SERVER_PORT=3000
+      - HAGEZI_CACHE_TTL_HOURS=24
+      - HAGEZI_CACHE_MAX_SIZE=100
+      - HAGEZI_FETCHER_TIMEOUT_SECONDS=30
+      - HAGEZI_FETCHER_USER_AGENT=HaGeZi-API/1.0
+      - RUST_LOG=hagezi_api=info,tower_http=info
+    volumes:
+      - ./config:/app/config:ro
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:3000/health"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 40s
+
+  # Pi-hole integration example
+  pihole:
+    image: pihole/pihole:latest
+    container_name: pihole
+    ports:
+      - "80:80"
+      - "53:53/tcp"
+      - "53:53/udp"
+    environment:
+      TZ: 'UTC'
+      WEBPASSWORD: 'admin'
+      # Configure Pi-hole to use HaGeZi API as blocklist source
+      PIHOLE_DNS_1: '1.1.1.1'
+      PIHOLE_DNS_2: '1.0.0.1'
+    volumes:
+      - pihole_etc:/etc/pihole
+      - pihole_dnsmasq:/etc/dnsmasq.d
+    restart: unless-stopped
+    depends_on:
+      hagezi-api:
+        condition: service_healthy
+
+  # Optional: Redis for advanced caching
+  redis:
+    image: redis:7-alpine
+    container_name: hagezi-redis
+    ports:
+      - "6379:6379"
+    volumes:
+      - redis_data:/data
+    restart: unless-stopped
+    command: redis-server --appendonly yes
+
+volumes:
+  pihole_etc:
+  pihole_dnsmasq:
+  redis_data:
+
+networks:
+  default:
+    name: hagezi-network
